@@ -40,7 +40,7 @@ def ask_question(question, options, datatype):
                     return answer
                 else:
                     print("Enter valid number")
-            except TypeError, ValueError:
+            except ValueError:
                 print("Enter integer input")
         elif answer in options:
             return answer
@@ -185,22 +185,5 @@ user_data = get_input()
 math_prediction = math_model.predict(user_data)
 english_prediction = english_model.predict(user_data)
 
-print(f"Your estimated SAT Math score is {math_prediction}")
-print(f"Your predicted SAT Reading and Writing score is {english_prediction}")
-
-
-#kf = KFold(n_splits=5, shuffle=True, random_state=42)
-
-#math_scores = cross_val_score(model, X, y_math, cv=kf, scoring="neg_root_mean_squared_error")
-#math_rmse_scores = - math_scores
-
-#english_scores = cross_val_score(model, X, y_rw, cv=kf, scoring="neg_root_mean_squared_error")
-#english_rmse_scores = - english_scores
-
-#print("5 RMSE(Math):", math_rmse_scores.round(0))
-#print(f"Average(Math): {math_rmse_scores.mean():.0f}")
-#print(f"Standard Deviation(Math): {math_rmse_scores.std():.0f}")
-#print("\n-------------------------------\n")
-#print("5 RMSE(English):", english_rmse_scores.round(0))
-#print(f"Average(English): {english_rmse_scores.mean():.0f}")
-#print(f"Standard Deviation(English): {english_rmse_scores.std():.0f}")
+print(f"Your estimated SAT Math score is {round(math_prediction[0])}")
+print(f"Your predicted SAT Reading and Writing score is {round(english_prediction[0])}")
